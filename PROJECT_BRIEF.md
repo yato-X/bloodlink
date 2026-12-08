@@ -1,0 +1,89 @@
+# PROJECT_BRIEF.md: BloodLink Nepal
+
+## LEVEL 1: FINAL RESULT
+A clean, calm, bilingual (English and Nepali) website for BloodLink Nepal, a project of the non-profit LifeLine Labs Nepal. It connects voluntary blood donors with families in an emergency, starting in Kathmandu Valley.
+
+It will be shown to a professor and class from my laptop (localhost). It must look trustworthy, work on phones, and run without errors during the demo.
+
+Success means a visitor can: understand the mission in 10 seconds, register as a donor, send an emergency blood request, see matching verified donors, and see the alert log. An admin can approve donors and see everything.
+
+## LEVEL 2: HOW I WANT IT
+
+### Tech
+- Next.js (App Router), Tailwind CSS, Mongoose
+- MongoDB Atlas. Connection string in .env.local only.
+- next-intl with a visible EN / नेपाली toggle in the header
+- Run with npm run dev. Keep it ready for Vercel later.
+- Keep dependencies few. Ask me before adding any extra package.
+
+### Features
+1. Landing page: mission, how it works in 3 steps, buttons "Become a Donor" and "Request Blood", impact counter
+2. Donor registration: name, blood type, area, phone, consent checkbox
+3. Donor verification: new donors are "Pending". Admin approves them and they get a "Verified" badge.
+4. Emergency request form: blood type needed, hospital, area, urgency, contact number
+5. Blood type matching: show verified, compatible donors in the same area
+6. Emergency alerts: simulated SMS or email to matched donors. Save each alert in the database and show it on screen. No real messages are sent.
+7. Partners page: one hospital and one university donor group (placeholder names)
+8. Admin dashboard: pending donors, requests, alerts, donor count toward the goal of 500
+
+### Blood compatibility (use exactly this)
+Recipient can receive from:
+- O-: O-
+- O+: O+, O-
+- A-: A-, O-
+- A+: A+, A-, O+, O-
+- B-: B-, O-
+- B+: B+, B-, O+, O-
+- AB-: AB-, A-, B-, O-
+- AB+: all types
+
+### Data
+- Fake sample data now. One seed file only (npm run seed). Real data will replace it later.
+- Area options for now: Kathmandu, Lalitpur, Bhaktapur
+- Never invent statistics or sources. Mark placeholders clearly.
+
+### Admin
+- Simple password login. Password in .env.local as ADMIN_PASSWORD. Use an httpOnly cookie.
+- Protect all /admin routes.
+
+### Privacy
+- Never show donor phone numbers publicly. Show them only to the admin or after a match.
+- Validate all forms with clear error messages in both languages.
+
+### Language
+- All text lives in messages/en.json and messages/ne.json. No hardcoded text in components.
+- Write Nepali in simple everyday words. I will review it.
+
+### Design
+- Clean and calm. Soft, organic, warm. Match the logo (leaves, vessel, link).
+- Background #FFF2DB. Main color and text #60241E.
+- Derived tones allowed: lighter brown for hover (#7A3A32), darker cream for card borders (#F0DDB8).
+- Optional urgency accent #B3261E, only for emergency buttons and urgent labels.
+- Rounded cards, lots of white space, large readable text, simple icons, mobile first.
+- Fonts: Inter for English, Noto Sans Devanagari for Nepali.
+- Logo: bloodlink_logo.svg is in the project root. Move it to /public/brand/logo.svg and use it in the header and favicon. The logo has a cream background, so keep the header cream.
+
+## LEVEL 3: WHAT IT LOOKS LIKE
+- No reference site yet. Use the logo and the two brand colors as the visual base.
+- Tone of text: short, warm, simple words. Hopeful, never scary.
+
+## WORKING RULES FOR THE AGENT
+1. Read this file and the Progress Log at the start of every session.
+2. Do one build step at a time. After each step, show what changed, say how to run it, and stop for my approval.
+3. Keep chat replies short. Do not paste code into chat. Edit only the files that need to change. No full rewrites, no extra docs, no unrequested tests.
+4. After each approved step, update the Progress Log below.
+5. If something is unclear, ask one short question. Do not guess.
+6. Keep code simple and commented in plain English.
+
+## BUILD ORDER (a checklist, not a schedule)
+- [ ] S1 Project setup, Tailwind, brand theme, next-intl (EN/NE), MongoDB connection, logo, landing page
+- [ ] S2 Database models and seed file
+- [ ] S3 Donor registration form and API
+- [ ] S4 Admin login, dashboard, donor verification
+- [ ] S5 Emergency request form and blood type matching
+- [ ] S6 Simulated alerts and alert log
+- [ ] S7 Partners page and impact counter
+- [ ] S8 Nepali text review, mobile check, error handling, demo run-through
+
+## PROGRESS LOG
+(empty)
