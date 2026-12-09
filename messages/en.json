@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "title": "BloodLink Nepal — Voluntary Blood Donor Network",
+    "description": "Connecting voluntary blood donors with families in an emergency across Kathmandu Valley. A project by LifeLine Labs Nepal."
+  },
+  "header": {
+    "brandName": "BloodLink Nepal",
+    "projectBy": "LifeLine Labs Nepal",
+    "logoAlt": "BloodLink Nepal organic vessel and link logo",
+    "langSwitchLabel": "Switch language",
+    "langEn": "EN",
+    "langNe": "नेपाली"
+  },
+  "hero": {
+    "badge": "Kathmandu Valley · Voluntary Blood Network",
+    "title": "Connecting voluntary blood donors with families when every minute counts.",
+    "subtitle": "BloodLink Nepal is a non-profit initiative by LifeLine Labs Nepal. We help families and hospitals across Kathmandu, Lalitpur, and Bhaktapur reach verified local donors calmly and quickly.",
+    "becomeDonor": "Become a Donor",
+    "requestBlood": "Request Blood",
+    "urgentNote": "Emergency requests notify compatible verified donors in the same area."
+  },
+  "impact": {
+    "eyebrow": "Community Goal",
+    "heading": "Building a reliable valley-wide donor circle",
+    "placeholderNotice": "Sample preview — live verified counts connect once the donor database is added in the next steps.",
+    "donorsLabel": "Verified Donors Goal",
+    "donorsValue": "0 / 500",
+    "donorsSub": "Starting goal for Kathmandu Valley",
+    "areasLabel": "Active Service Areas",
+    "areasValue": "3",
+    "areasSub": "Kathmandu, Lalitpur & Bhaktapur",
+    "bloodTypesLabel": "Blood Types Supported",
+    "bloodTypesValue": "8",
+    "bloodTypesSub": "Safe compatibility matching"
+  },
+  "howItWorks": {
+    "eyebrow": "How It Works",
+    "heading": "Three calm steps to help a neighbor",
+    "subheading": "Simple, verified, and respectful of everyone's privacy.",
+    "stepLabel": "Step {number}",
+    "steps": {
+      "one": {
+        "title": "Register and get verified",
+        "description": "Sign up with your name, blood type, and area in Kathmandu Valley. Our team checks each submission before marking a donor as verified."
+      },
+      "two": {
+        "title": "Send an emergency request",
+        "description": "When someone needs blood, families or hospitals share the blood type, hospital name, and area. Private phone numbers stay protected."
+      },
+      "three": {
+        "title": "Calm, local matching",
+        "description": "Compatible verified donors in the same area are matched and alerted right away so help can arrive safely and on time."
+      }
+    }
+  },
+  "trust": {
+    "title": "Your privacy and safety come first",
+    "description": "Donor phone numbers are never shown publicly. Contact details are only visible to verified admins or shared when a match is made for an urgent request."
+  },
+  "footer": {
+    "org": "BloodLink Nepal — A non-profit project by LifeLine Labs Nepal",
+    "areas": "Serving Kathmandu, Lalitpur, and Bhaktapur"
+  }
+}
