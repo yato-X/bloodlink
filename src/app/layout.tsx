@@ -44,6 +44,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       className={`${inter.variable} ${notoDevanagari.variable}`}
+      suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col bg-cream text-brand">
         <NextIntlClientProvider locale={locale} messages={messages}>
