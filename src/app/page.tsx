@@ -111,7 +111,6 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
             <Link
               href="/donate"
-              prefetch={false}
               className="inline-flex items-center justify-center rounded-2xl bg-brand px-6 py-4 text-base font-semibold text-cream transition-colors hover:bg-brand-hover sm:text-lg"
             >
               {t("hero.becomeDonor")}

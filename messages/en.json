@@ -7,6 +7,7 @@
     "brandName": "BloodLink Nepal",
     "projectBy": "LifeLine Labs Nepal",
     "logoAlt": "BloodLink Nepal organic vessel and link logo",
+    "becomeDonor": "Become a Donor",
     "langSwitchLabel": "Switch language",
     "langEn": "EN",
     "langNe": "नेपाली"
@@ -56,6 +57,59 @@
   "trust": {
     "title": "Your privacy and safety come first",
     "description": "Donor phone numbers are never shown publicly. Contact details are only visible to verified admins or shared when a match is made for an urgent request."
+  },
+  "areas": {
+    "Kathmandu": "Kathmandu",
+    "Lalitpur": "Lalitpur",
+    "Bhaktapur": "Bhaktapur"
+  },
+  "donate": {
+    "pageTitle": "Become a Voluntary Blood Donor",
+    "pageSubtitle": "Join our trusted Kathmandu Valley donor circle. Your registration helps families reach verified local donors when every minute matters.",
+    "backHome": "Back to Home",
+    "formTitle": "Donor Registration",
+    "privacyNote": "Privacy promise: Your phone number is never displayed publicly. Only admins and verified emergency matches can view it.",
+    "fields": {
+      "nameLabel": "Full Name",
+      "namePlaceholder": "e.g. Sita Shrestha",
+      "bloodTypeLabel": "Blood Type",
+      "bloodTypePlaceholder": "Select your blood type",
+      "areaLabel": "Area in Kathmandu Valley",
+      "areaPlaceholder": "Select your area",
+      "phoneLabel": "Phone Number",
+      "phonePlaceholder": "e.g. 9841234567",
+      "phoneHint": "Use a 10-digit Nepal mobile number. Never shown publicly.",
+      "consentLabel": "I agree to volunteer as a blood donor and understand that my contact details will stay private and only be shared with admins or matched emergency requests."
+    },
+    "submit": "Register as a Donor",
+    "submitting": "Saving your registration...",
+    "errors": {
+      "summary": "Please check the highlighted fields below.",
+      "nameRequired": "Please enter your full name.",
+      "nameTooShort": "Name must be at least 2 characters long.",
+      "nameTooLong": "Name must be 100 characters or fewer.",
+      "bloodTypeRequired": "Please select your blood type.",
+      "bloodTypeInvalid": "Please choose a valid blood type.",
+      "areaRequired": "Please choose your area in Kathmandu Valley.",
+      "areaInvalid": "Please select Kathmandu, Lalitpur, or Bhaktapur.",
+      "phoneRequired": "Please enter your phone number.",
+      "phoneInvalid": "Please enter a valid Nepal phone number (e.g. 98XXXXXXXX).",
+      "duplicatePhone": "This phone number is already registered with BloodLink Nepal. Thank you for already being part of our donor circle!",
+      "consentRequired": "Please check the consent box to continue.",
+      "serverError": "We could not save your registration right now. Please try again in a moment."
+    },
+    "success": {
+      "badge": "Pending Verification",
+      "title": "Thank you for signing up, {name}!",
+      "description": "Your donor profile has been saved. Our team will verify your details soon so you can receive alerts when someone nearby needs your blood type.",
+      "summaryBloodType": "Blood Type",
+      "summaryArea": "Area",
+      "summaryStatus": "Status",
+      "statusPending": "Pending admin review",
+      "privacyReminder": "For your privacy, your phone number is safely stored and not shown here.",
+      "backHome": "Return to Home",
+      "registerAnother": "Register another donor"
+    }
   },
   "footer": {
     "org": "BloodLink Nepal — A non-profit project by LifeLine Labs Nepal",

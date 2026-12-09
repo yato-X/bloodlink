@@ -27,7 +27,15 @@ export async function Header() {
           </div>
         </Link>
 
-        <LanguageToggle />
+        <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
+          <Link
+            href="/donate"
+            className="rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-cream transition-colors hover:bg-brand-hover sm:px-4 sm:py-2 sm:text-sm"
+          >
+            {t("becomeDonor")}
+          </Link>
+          <LanguageToggle />
+        </div>
       </div>
     </header>
   );
