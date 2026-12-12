@@ -104,7 +104,10 @@
       "serverError": "We could not process your request right now. Please try again."
     },
     "results": {
+      "successTitle": "Emergency Request Saved",
       "matchingCount": "{count} matching verified donor(s) found in {area}",
+      "alertsSent": "{count} alerts sent (simulated for demo)",
+      "privacyNote": "Donor phone numbers and private details are protected and never shown publicly.",
       "noDonorsTitle": "No matching donors found right now",
       "noDonorsDescription": "We couldn't find any verified {bloodType} donors currently available in {area}. Please coordinate with the hospital blood bank or other emergency networks.",
       "donorCard": {
@@ -112,6 +115,23 @@
         "area": "Area"
       },
       "requestAnother": "Send another request"
+    }
+  },
+  "admin": {
+    "alerts": {
+      "title": "Alert Log",
+      "subtitle": "Recent simulated emergency alerts sent to verified compatible donors.",
+      "empty": "No alerts sent yet.",
+      "table": {
+        "time": "Time",
+        "donor": "Donor (First Name)",
+        "bloodType": "Blood Type",
+        "hospital": "Hospital",
+        "urgency": "Urgency",
+        "phone": "Donor Phone",
+        "status": "Status"
+      },
+      "statusSimulated": "Simulated"
     }
   },
   "donate": {

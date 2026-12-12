@@ -4,6 +4,7 @@ import { LanguageToggle } from "./LanguageToggle";
 
 export async function Header() {
   const t = await getTranslations("header");
+  const tHero = await getTranslations("hero");
 
   return (
     // Keep header cream so it blends seamlessly with the logo background
@@ -32,7 +33,7 @@ export async function Header() {
             href="/request"
             className="rounded-full bg-urgent px-3.5 py-1.5 text-xs font-semibold text-cream transition-colors hover:bg-urgent-hover sm:px-4 sm:py-2 sm:text-sm"
           >
-            {t("hero.requestBlood" as any)}
+            {tHero("requestBlood")}
           </Link>
           <Link
             href="/donate"

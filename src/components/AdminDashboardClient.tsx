@@ -13,12 +13,23 @@ interface DonorItem {
   createdAt?: string | Date;
 }
 
+interface AlertItem {
+  id: string;
+  createdAt: string;
+  donorFirstName: string;
+  donorBloodType: string;
+  hospital: string;
+  urgency: string;
+  status: string;
+}
+
 interface AdminDashboardClientProps {
   pendingDonors: DonorItem[];
   verifiedDonors: DonorItem[];
   totalRequests: number;
   totalAlerts: number;
   verifiedCount: number;
+  alerts: AlertItem[];
 }
 
 export default function AdminDashboardClient({
@@ -27,6 +38,7 @@ export default function AdminDashboardClient({
   totalRequests,
   totalAlerts,
   verifiedCount,
+  alerts,
 }: AdminDashboardClientProps) {
   const router = useRouter();
   const [rejectingId, setRejectingId] = useState<string | null>(null);
@@ -331,6 +343,63 @@ export default function AdminDashboardClient({
                           />
                         </svg>
                         Verified
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {/* Alert Log Section */}
+      <div className="mt-12 mb-10">
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h2 className="text-2xl font-bold text-brand">
+              Alert Log ({alerts.length})
+            </h2>
+            <p className="text-sm text-brand/75 mt-1">
+              Recent simulated emergency alerts dispatched to verified compatible donors (newest first, last 20).
+            </p>
+          </div>
+        </div>
+
+        {alerts.length === 0 ? (
+          <div className="rounded-3xl border border-cream-border bg-cream-soft p-8 text-center text-brand/70 shadow-sm">
+            No alerts sent yet.
+          </div>
+        ) : (
+          <div className="overflow-x-auto rounded-3xl border border-cream-border bg-cream-soft shadow-sm">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-cream-border text-xs font-semibold text-brand/70 uppercase tracking-wider bg-cream">
+                  <th className="px-6 py-4">Time</th>
+                  <th className="px-6 py-4">Donor First Name</th>
+                  <th className="px-6 py-4">Blood Type</th>
+                  <th className="px-6 py-4">Hospital</th>
+                  <th className="px-6 py-4">Urgency</th>
+                  <th className="px-6 py-4 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-cream-border text-sm text-brand">
+                {alerts.map((alert) => (
+                  <tr key={alert.id} className="hover:bg-cream transition-colors">
+                    <td className="px-6 py-4 text-xs font-medium text-brand/80">
+                      {new Date(alert.createdAt).toLocaleString()}
+                    </td>
+                    <td className="px-6 py-4 font-semibold">{alert.donorFirstName}</td>
+                    <td className="px-6 py-4">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-brand text-cream">
+                        {alert.donorBloodType}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 font-medium">{alert.hospital}</td>
+                    <td className="px-6 py-4 capitalize font-semibold text-brand/90">{alert.urgency}</td>
+                    <td className="px-6 py-4 text-right">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-brand/10 text-brand border border-brand/20">
+                        Simulated
                       </span>
                     </td>
                   </tr>

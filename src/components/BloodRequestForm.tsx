@@ -6,13 +6,6 @@ import { useTranslations } from "next-intl";
 import { AREAS, BLOOD_TYPES } from "@/lib/blood-compatibility";
 import { URGENCIES, validateRequestInput, type RequestField, type RequestValidationErrors } from "@/lib/request-validation";
 
-interface MatchingDonor {
-  id: string;
-  firstName: string;
-  bloodType: string;
-  area: string;
-}
-
 interface RequestSummary {
   id: string;
   bloodType: string;
@@ -35,7 +28,7 @@ export function BloodRequestForm() {
   const [errors, setErrors] = useState<RequestValidationErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [results, setResults] = useState<{ request: RequestSummary; donors: MatchingDonor[] } | null>(null);
+  const [results, setResults] = useState<{ request: RequestSummary; alertsCount: number } | null>(null);
 
   function clearFieldError(field: RequestField) {
     if (errors[field]) {
@@ -84,7 +77,7 @@ export function BloodRequestForm() {
         return;
       }
 
-      setResults({ request: result.request, donors: result.donors });
+      setResults({ request: result.request, alertsCount: result.alertsCount || 0 });
     } catch {
       setServerError(t("errors.serverError"));
     } finally {
@@ -93,52 +86,25 @@ export function BloodRequestForm() {
   }
 
   if (results) {
-    const { donors, request } = results;
-    const hasDonors = donors.length > 0;
+    const { request, alertsCount } = results;
 
     return (
       <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
         <div className="rounded-3xl border border-cream-border bg-cream-soft p-6 sm:p-10 text-center">
-          {hasDonors ? (
-            <>
-              <div className="inline-flex items-center gap-2 rounded-full border border-cream-border bg-cream px-3.5 py-1.5 text-xs font-semibold text-brand sm:text-sm">
-                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-urgent animate-pulse" />
-                {t("results.matchingCount", { count: donors.length, area: tAreas(request.area as any) })}
-              </div>
-              <h2 className="mt-4 text-2xl font-bold text-brand sm:text-3xl">
-                {t("results.matchingCount", { count: donors.length, area: tAreas(request.area as any) })}
-              </h2>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {donors.map((donor) => (
-                  <div key={donor.id} className="rounded-2xl border border-cream-border bg-cream p-5 text-left transition-all hover:shadow-sm">
-                    <div className="flex items-center justify-between">
-                      <span className="text-lg font-bold text-brand">{donor.firstName}</span>
-                      <span className="rounded-lg bg-brand px-2.5 py-1 text-sm font-bold text-cream">
-                        {donor.bloodType}
-                      </span>
-                    </div>
-                    <div className="mt-2 text-sm text-brand/70 font-medium">
-                      {tAreas(donor.area as any)}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </>
-          ) : (
-            <>
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-cream border border-cream-border text-brand/40">
-                <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.172 9.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h2 className="mt-4 text-2xl font-bold text-brand sm:text-3xl">
-                {t("results.noDonorsTitle")}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-brand/85 sm:text-lg max-w-xl mx-auto">
-                {t("results.noDonorsDescription", { bloodType: request.bloodType, area: tAreas(request.area as any) })}
-              </p>
-            </>
-          )}
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-cream border border-cream-border text-brand">
+            <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h2 className="mt-4 text-2xl font-bold text-brand sm:text-3xl">
+            {t("results.successTitle")}
+          </h2>
+          <p className="mt-4 text-lg font-semibold text-brand sm:text-xl">
+            {t("results.alertsSent", { count: alertsCount })}
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-brand/80 max-w-md mx-auto">
+            {t("results.privacyNote")}
+          </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
             <Link

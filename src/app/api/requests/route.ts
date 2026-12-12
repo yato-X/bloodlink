@@ -9,6 +9,7 @@ import {
 } from "@/lib/request-validation";
 import BloodRequest from "@/models/BloodRequest";
 import Donor from "@/models/Donor";
+import Alert from "@/models/Alert";
 
 export async function POST(request: Request) {
   const t = await getTranslations("request.errors");
@@ -76,20 +77,43 @@ export async function POST(request: Request) {
       area: validation.data.area,
       bloodType: { $in: compatibleTypes },
     })
-      .select("name bloodType area")
+      .select("name bloodType area phone")
       .lean();
 
-    // Never return full names or phone numbers publicly
-    // PROJECT_BRIEF S5: "return first name, blood type, and area only"
-    const sanitizedDonors = matchingDonors.map((donor) => {
-      const firstName = donor.name.split(" ")[0];
-      return {
-        id: donor._id.toString(),
-        firstName,
-        bloodType: donor.bloodType,
-        area: donor.area,
-      };
-    });
+    // Send at most 20 alerts per request
+    const limitedDonors = matchingDonors.slice(0, 20);
+
+    const urgencyNepaliMap: Record<string, string> = {
+      normal: "सामान्य",
+      urgent: "अत्यावश्यक",
+      critical: "अति अत्यावश्यक",
+    };
+
+    const alertMessage = `[Simulated Alert / नकली सूचना] Blood Type Needed: ${validation.data.bloodType} at ${validation.data.hospital} (${validation.data.area}), Urgency: ${validation.data.urgency} || आवश्यक रक्त समूह: ${validation.data.bloodType}, अस्पताल: ${validation.data.hospital}, क्षेत्र: ${validation.data.area}, अवस्था: ${urgencyNepaliMap[validation.data.urgency] || validation.data.urgency}`;
+
+    let alertsCount = 0;
+    for (const donor of limitedDonors) {
+      // Never create two alerts for the same donor and request
+      const existingAlert = await Alert.findOne({
+        requestId: bloodRequest._id,
+        donorId: donor._id,
+      });
+
+      if (!existingAlert) {
+        await Alert.create({
+          requestId: bloodRequest._id,
+          donorId: donor._id,
+          donorName: donor.name,
+          donorBloodType: donor.bloodType,
+          area: donor.area,
+          channel: "sms",
+          message: alertMessage,
+          status: "simulated",
+          isSample: false,
+        });
+        alertsCount++;
+      }
+    }
 
     return NextResponse.json(
       {
@@ -101,7 +125,7 @@ export async function POST(request: Request) {
           area: bloodRequest.area,
           urgency: bloodRequest.urgency,
         },
-        donors: sanitizedDonors,
+        alertsCount,
       },
       { status: 201 }
     );
