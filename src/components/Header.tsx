@@ -30,6 +30,12 @@ export async function Header() {
 
         <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
           <Link
+            href="/partners"
+            className="text-xs font-semibold text-brand/85 transition-colors hover:text-brand px-2 py-1.5 sm:text-sm"
+          >
+            {t("partners")}
+          </Link>
+          <Link
             href="/request"
             className="rounded-full bg-urgent px-3.5 py-1.5 text-xs font-semibold text-cream transition-colors hover:bg-urgent-hover sm:px-4 sm:py-2 sm:text-sm"
           >

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { ImpactCounter } from "@/components/ImpactCounter";
 
 export default async function HomePage() {
   const t = await getTranslations();
@@ -129,9 +130,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Impact Counter (sample placeholder until S2/S7 database connection) */}
+      {/* Impact Counter */}
       <section className="mt-12 sm:mt-16" aria-labelledby="impact-heading">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-6">
           <div>
             <p className="text-sm font-semibold tracking-wide text-brand/75">
               {t("impact.eyebrow")}
@@ -145,25 +146,29 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <p className="mt-3 rounded-2xl border border-cream-border bg-cream-soft px-4 py-2.5 text-sm text-brand/80">
-          {t("impact.placeholderNotice")}
-        </p>
+        <div className="space-y-6">
+          <ImpactCounter />
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-6">
-          {impactCards.map((card) => (
-            <div
-              key={card.label}
-              className="rounded-3xl border border-cream-border bg-cream-soft p-6"
-            >
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+            <div className="rounded-3xl border border-cream-border bg-cream-soft p-6">
               <p className="text-3xl font-bold tracking-tight text-brand sm:text-4xl">
-                {card.value}
+                {t("impact.areasValue")}
               </p>
               <p className="mt-2 text-base font-semibold text-brand sm:text-lg">
-                {card.label}
+                {t("impact.areasLabel")}
               </p>
-              <p className="mt-1 text-sm text-brand/75">{card.sub}</p>
+              <p className="mt-1 text-sm text-brand/75">{t("impact.areasSub")}</p>
             </div>
-          ))}
+            <div className="rounded-3xl border border-cream-border bg-cream-soft p-6">
+              <p className="text-3xl font-bold tracking-tight text-brand sm:text-4xl">
+                {t("impact.bloodTypesValue")}
+              </p>
+              <p className="mt-2 text-base font-semibold text-brand sm:text-lg">
+                {t("impact.bloodTypesLabel")}
+              </p>
+              <p className="mt-1 text-sm text-brand/75">{t("impact.bloodTypesSub")}</p>
+            </div>
+          </div>
         </div>
       </section>
 

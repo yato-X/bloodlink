@@ -7,6 +7,7 @@
     "brandName": "BloodLink Nepal",
     "projectBy": "LifeLine Labs Nepal",
     "logoAlt": "BloodLink Nepal organic vessel and link logo",
+    "partners": "Partners",
     "becomeDonor": "Become a Donor",
     "langSwitchLabel": "Switch language",
     "langEn": "EN",
@@ -181,6 +182,21 @@
       "backHome": "Return to Home",
       "registerAnother": "Register another donor"
     }
+  },
+  "impactCounter": {
+    "eyebrow": "Community Goal",
+    "title": "Verified Donors Impact",
+    "goalText": "Out of goal of 500 verified donors across Kathmandu Valley"
+  },
+  "partners": {
+    "pageTitle": "Our Community Partners",
+    "pageSubtitle": "Collaborating with healthcare institutions and campus donor groups to strengthen voluntary blood donation across Kathmandu Valley.",
+    "backHome": "Back to Home",
+    "hospitalTitle": "Partner Hospital (placeholder)",
+    "hospitalRole": "Planned role: Serving as a primary coordination center for emergency blood requests, patient verification, and safe cross-matching across Kathmandu Valley hospitals.",
+    "universityTitle": "University Donor Group (placeholder)",
+    "universityRole": "Planned role: Mobilizing student volunteers, organizing periodic campus blood donation drives, and building a sustainable young donor network.",
+    "placeholderNote": "Placeholder partner listings for initial demo phase. Formal partnership announcements will be updated as our network expands."
   },
   "footer": {
     "org": "BloodLink Nepal — A non-profit project by LifeLine Labs Nepal",
