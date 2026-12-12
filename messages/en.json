@@ -63,6 +63,57 @@
     "Lalitpur": "Lalitpur",
     "Bhaktapur": "Bhaktapur"
   },
+  "urgencies": {
+    "normal": "Normal",
+    "urgent": "Urgent",
+    "critical": "Critical"
+  },
+  "request": {
+    "pageTitle": "Request Emergency Blood",
+    "pageSubtitle": "If you or a loved one needs blood urgently, we'll help you find compatible verified donors in the same area across Kathmandu Valley.",
+    "backHome": "Back to Home",
+    "formTitle": "Emergency Request Form",
+    "privacyNote": "Privacy promise: Your contact details are only shared with compatible verified donors so they can reach out to help.",
+    "fields": {
+      "bloodTypeLabel": "Patient Blood Type",
+      "bloodTypePlaceholder": "Select blood type needed",
+      "hospitalLabel": "Hospital Name",
+      "hospitalPlaceholder": "e.g. Bir Hospital",
+      "areaLabel": "Hospital Area",
+      "areaPlaceholder": "Select area",
+      "urgencyLabel": "Urgency Level",
+      "urgencyPlaceholder": "Select urgency",
+      "phoneLabel": "Contact Phone Number",
+      "phonePlaceholder": "e.g. 98XXXXXXXX",
+      "phoneHint": "A number donors can call to coordinate."
+    },
+    "submit": "Find Matching Donors",
+    "submitting": "Searching for donors...",
+    "errors": {
+      "summary": "Please check the highlighted fields below.",
+      "bloodTypeRequired": "Please select the required blood type.",
+      "bloodTypeInvalid": "Please choose a valid blood type.",
+      "hospitalRequired": "Please enter the hospital name.",
+      "hospitalTooShort": "Hospital name is too short.",
+      "areaRequired": "Please choose the hospital area.",
+      "areaInvalid": "Please select a valid area.",
+      "urgencyRequired": "Please select the urgency level.",
+      "urgencyInvalid": "Please choose a valid urgency level.",
+      "phoneRequired": "Please enter a contact phone number.",
+      "phoneInvalid": "Please enter a valid Nepal phone number.",
+      "serverError": "We could not process your request right now. Please try again."
+    },
+    "results": {
+      "matchingCount": "{count} matching verified donor(s) found in {area}",
+      "noDonorsTitle": "No matching donors found right now",
+      "noDonorsDescription": "We couldn't find any verified {bloodType} donors currently available in {area}. Please coordinate with the hospital blood bank or other emergency networks.",
+      "donorCard": {
+        "bloodType": "Blood Type",
+        "area": "Area"
+      },
+      "requestAnother": "Send another request"
+    }
+  },
   "donate": {
     "pageTitle": "Become a Voluntary Blood Donor",
     "pageSubtitle": "Join our trusted Kathmandu Valley donor circle. Your registration helps families reach verified local donors when every minute matters.",

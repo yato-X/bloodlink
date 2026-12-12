@@ -29,6 +29,12 @@ export async function Header() {
 
         <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
           <Link
+            href="/request"
+            className="rounded-full bg-urgent px-3.5 py-1.5 text-xs font-semibold text-cream transition-colors hover:bg-urgent-hover sm:px-4 sm:py-2 sm:text-sm"
+          >
+            {t("hero.requestBlood" as any)}
+          </Link>
+          <Link
             href="/donate"
             className="rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-cream transition-colors hover:bg-brand-hover sm:px-4 sm:py-2 sm:text-sm"
           >
