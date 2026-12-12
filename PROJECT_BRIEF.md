@@ -79,7 +79,7 @@ Recipient can receive from:
 - [x] S1 Project setup, Tailwind, brand theme, next-intl (EN/NE), MongoDB connection, logo, landing page
 - [x] S2 Database models and seed file
 - [x] S3 Donor registration form and API
-- [ ] S4 Admin login, dashboard, donor verification
+- [x] S4 Admin login, dashboard, donor verification
 - [ ] S5 Emergency request form and blood type matching
 - [ ] S6 Simulated alerts and alert log
 - [ ] S7 Partners page and impact counter
@@ -89,3 +89,4 @@ Recipient can receive from:
 - **S1 (Done):** Set up Next.js App Router, Tailwind CSS, brand theme (`#FFF2DB` / `#60241E` / `#7A3A32` / `#F0DDB8` / `#B3261E`), `Inter` + `Noto Sans Devanagari` fonts, `next-intl` EN/नेपाली cookie-based toggle, moved logo to `/public/brand/logo.svg` (header + favicon), added MongoDB Atlas connection helper (`src/lib/db.ts`) with `.env.example` / `.env.local`, and built the bilingual landing page. Verified `npm run typecheck`, `npm run build`, and EN/NE responses on local server.
 - **S2 (Done):** Created Mongoose models (`src/models/Donor.ts`, `src/models/BloodRequest.ts`, `src/models/Alert.ts`) with `pending`/`verified` donor statuses, blood compatibility helper (`src/lib/blood-compatibility.ts`), and fake sample seed file (`scripts/seed.mts`) with 25 donors across Kathmandu/Lalitpur/Bhaktapur, 4 requests, and simulated alerts wired to `npm run seed`. Verified `npm run typecheck`, `npm run build`, compatibility rules output, and seed script execution (stops cleanly with missing `MONGODB_URI` message until Atlas URI is added to `.env.local`).
 - **S3 (Done):** Added donor validation & phone normalization (`src/lib/donor-validation.ts`), `POST /api/donors` endpoint (`src/app/api/donors/route.ts`) saving donors with `status: "pending"`, blocking duplicate phone numbers (409), and never returning phone numbers publicly. Built `/donate` (`src/app/donate/page.tsx` + `src/components/DonorRegistrationForm.tsx`) with EN/NE error messages and pending verification thank-you screen, and linked header and landing page "Become a Donor" buttons to `/donate`. Verified `npm run typecheck`, `npm run build`, `/donate` rendering in EN/NE, and `/api/donors` 400 validation JSON in EN/NE.
+- **S4 (Done):** Built the `/admin` dashboard server component (`src/app/admin/page.tsx`) protected by `isAdminAuthenticated` session check, count cards (pending donors, verified donors, total requests, total alerts), goal progress bar toward 500 verified donors, pending donors table with inline Verify & Reject confirmation actions calling `/api/admin/donors/[id]`, verified donors table with verified badges, and logout button calling `/api/admin/logout`. Verified typecheck and production build successfully.
